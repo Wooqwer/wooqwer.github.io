@@ -3,34 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WOOVION Labs · 앱</title>
+<title>WOOVION Labs · 앱 / Apps</title>
 <style>
 :root{--bg:#f6f6f3;--card:#fff;--ink:#1d1d1b;--sub:#6a6a64;--accent:#2f6f3e;--line:#e3e3dc}
 @media (prefers-color-scheme:dark){:root{--bg:#121211;--card:#1c1c1a;--ink:#f1f1ee;--sub:#a3a39b;--accent:#91f56e;--line:#2d2d2a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif}
-main{max-width:680px;margin:0 auto;padding:56px 16px 64px}
-h1{font-size:2rem;margin:0}.sub{color:var(--sub);margin:4px 0 28px}
-ul{list-style:none;padding:0;margin:0}li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:10px 0}
-li a.app{color:var(--ink);text-decoration:none;display:block}li strong{display:block}li span{color:var(--sub);font-size:.9rem}
+main{max-width:1240px;margin:0 auto;padding:48px 16px 64px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+h1{font-size:2rem;margin:0;line-height:1.2}.sub{color:var(--sub);margin:4px 0 0}
+.lang button{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:4px 14px;cursor:pointer}
+.lang button:first-child{border-radius:999px 0 0 999px}.lang button:last-child{border-radius:0 999px 999px 0;border-left:0}
+html[lang=ko] .lang [data-set=ko],html[lang=en] .lang [data-set=en]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;min-width:0}
+.card h2{margin:0 0 14px;font-size:1.35rem;line-height:1.3}.card h2 span{color:var(--sub);font-weight:500}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:18px;align-items:start}
+.feat ul{margin:0;padding-left:1.1em;font-size:.95rem}.feat li{margin:0 0 8px}
+.store{display:inline-block;margin-top:6px;padding:6px 16px;border:1px solid var(--accent);border-radius:999px;color:var(--accent);text-decoration:none;font-size:.9rem}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.shots img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);cursor:zoom-in;display:block}
+html[lang=ko] .en,html[lang=en] .ko{display:none!important}
 a{color:var(--accent)}footer{color:var(--sub);font-size:.85rem;margin-top:40px}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:9;cursor:zoom-out}
+.zoom.on{display:flex}.zoom img{max-height:92vh;max-width:92vw;border-radius:12px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+@media (max-width:520px){.body{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main>
-<h1>WOOVION Labs</h1>
-<p class="sub">WOOVION Labs의 iPhone 앱 / iPhone apps by WOOVION Labs</p>
-<ul>
-<li><a class="app" href="https://apps.apple.com/app/id6825238952"><strong>일잘러 · WORKDUDE</strong><span>월급 카운터·휴가·근무 기록 / Salary &amp; PTO Counter</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6825784217"><strong>건설킷 · CONTOOL</strong><span>철근·콘크리트 중량, 구배, 단위변환 / Construction Calc.</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6824952912"><strong>셈박사 · Dr. Calc</strong><span>수식이 그대로 보이는 공학용 계산기 / Scientific Calculator</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6827536373"><strong>넘김</strong><span>간편 차용증·서명</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6830168726"><strong>아자쓰 · WOOLER</strong><span>줄자 없이 재는 자·수평계·각도기 / Ruler &amp; Level</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6834144637"><strong>바통 · Baton</strong><span>교대근무 인수인계 / Shift Handover</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6836234425"><strong>데이로 · DAYRO</strong><span>잠금화면 속 한줄 위젯 / Lock Screen Widgets</span></a></li>
-<li><a class="app" href="https://apps.apple.com/app/id6836789750"><strong>파크뷰 · ParkView</strong><span>잠금화면에서 보는 주차 위치 / Parking Spot Saver</span></a></li>
-</ul>
-<p style="margin-top:28px">문의 / Contact: <a href="mailto:woovion911@gmail.com">woovion911@gmail.com</a></p>
+<header>
+<div><h1>WOOVION Labs</h1><p class="sub"><span class="ko">WOOVION Labs의 iPhone 앱</span><span class="en">iPhone apps by WOOVION Labs</span></p></div>
+<div class="lang"><button data-set="ko">한국어</button><button data-set="en">English</button></div>
+</header>
+<section class="grid">
+<article class="card">
+<h2>파크뷰 <span>· ParkView</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>주차 위치를 층·구역·기둥 번호, 메모, 사진으로 기록</li><li>잠금화면 위젯·다이내믹 아일랜드에서 위치와 경과 시간 확인</li><li>제어센터 버튼, CarPlay·블루투스 연결 시 자동 주차·출차</li><li>지도와 길찾기로 내 차까지 다시 찾아가기</li></ul><ul class="en"><li>Save your spot with floor, zone, pillar number, notes and photos</li><li>See location and elapsed time on the Lock Screen and Dynamic Island</li><li>Control Center button; auto park/leave with CarPlay or Bluetooth</li><li>Open the map for directions back to your car</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6836789750">App Store</a></div>
+<div class="shots"><img class="ko" src="img/parkview_ko_1.jpg" alt="파크뷰 1" loading="lazy"><img class="en" src="img/parkview_en_1.jpg" alt="ParkView 1" loading="lazy"><img class="ko" src="img/parkview_ko_2.jpg" alt="파크뷰 2" loading="lazy"><img class="en" src="img/parkview_en_2.jpg" alt="ParkView 2" loading="lazy"><img class="ko" src="img/parkview_ko_3.jpg" alt="파크뷰 3" loading="lazy"><img class="en" src="img/parkview_en_3.jpg" alt="ParkView 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>데이로 <span>· DAYRO</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>잠금화면 시계 위 한 줄에 D-day·기념일·날씨·미세먼지</li><li>시간대마다 다른 한 줄 설정</li><li>항목을 끌어다 놓는 쉬운 꾸미기, D-day별 아이콘</li><li>8개 언어, 아이패드·아이폰 듀오 대응</li></ul><ul class="en"><li>Countdowns, anniversaries and weather in one line above the clock</li><li>Different lines for different times of day</li><li>Drag-and-drop customizing with icons for each countdown</li><li>8 languages, iPad and iPhone Duo layouts</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6836234425">App Store</a></div>
+<div class="shots"><img class="ko" src="img/dayro_ko_1.jpg" alt="데이로 1" loading="lazy"><img class="en" src="img/dayro_en_1.jpg" alt="DAYRO 1" loading="lazy"><img class="ko" src="img/dayro_ko_2.jpg" alt="데이로 2" loading="lazy"><img class="en" src="img/dayro_en_2.jpg" alt="DAYRO 2" loading="lazy"><img class="ko" src="img/dayro_ko_3.jpg" alt="데이로 3" loading="lazy"><img class="en" src="img/dayro_en_3.jpg" alt="DAYRO 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>아자쓰 <span>· WOOLER</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>실제 크기의 자(cm·inch)와 수평계</li><li>신용카드 한 장으로 길이 보정</li><li>마커로 두 지점 길이 재기, 1mm 미세조정 다이얼</li><li>카메라(LiDAR)로 거리 재기 — 직선·곡선 측정</li></ul><ul class="en"><li>A true-to-size ruler (cm/inch) and bubble level</li><li>Calibrate length with a credit card</li><li>Markers for two-point length, 1 mm fine-tune dial</li><li>Camera (LiDAR) distance — straight and curved measurement</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6830168726">App Store</a></div>
+<div class="shots"><img class="ko" src="img/wooler_ko_1.jpg" alt="아자쓰 1" loading="lazy"><img class="en" src="img/wooler_en_1.jpg" alt="WOOLER 1" loading="lazy"><img class="ko" src="img/wooler_ko_2.jpg" alt="아자쓰 2" loading="lazy"><img class="en" src="img/wooler_en_2.jpg" alt="WOOLER 2" loading="lazy"><img class="ko" src="img/wooler_ko_3.jpg" alt="아자쓰 3" loading="lazy"><img class="en" src="img/wooler_en_3.jpg" alt="WOOLER 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>셈박사 <span>· Dr. Calc</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>분수·루트·지수를 교과서 모양 그대로 입력</li><li>분수·√ 그대로 정확한 결과, 분수↔소수 전환</li><li>식 정리와 통분 과정을 단계별로 표시</li><li>방정식·연립방정식, 복소수·진법·통계</li></ul><ul class="en"><li>Type fractions, roots and powers as a textbook shows them</li><li>Exact answers like 5/6 and 2√2, fraction/decimal switch</li><li>Step-by-step simplification of expressions</li><li>Equations and systems, complex numbers, bases, statistics</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6824952912">App Store</a></div>
+<div class="shots"><img class="ko" src="img/drcalc_ko_1.jpg" alt="셈박사 1" loading="lazy"><img class="en" src="img/drcalc_en_1.jpg" alt="Dr. Calc 1" loading="lazy"><img class="ko" src="img/drcalc_ko_2.jpg" alt="셈박사 2" loading="lazy"><img class="en" src="img/drcalc_en_2.jpg" alt="Dr. Calc 2" loading="lazy"><img class="ko" src="img/drcalc_ko_3.jpg" alt="셈박사 3" loading="lazy"><img class="en" src="img/drcalc_en_3.jpg" alt="Dr. Calc 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>건설킷 <span>· CONTOOL</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>철근 중량: 한국·일본·영국·유럽·중국·미국 규격 선택 시 단위중량 자동 입력</li><li>콘크리트 물량(m³) 계산, 할증 반영</li><li>경사 구배를 비율·퍼센트·각도로 환산</li><li>단위 변환, 미터법·인치법 전환</li></ul><ul class="en"><li>Rebar weight with KS, JIS, BS, EN, GB and ASTM standards, unit weights fill in</li><li>Concrete volume (m³) with surcharge</li><li>Slope: ratio, percent and angle conversion</li><li>Unit conversion, metric and inch systems</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6825784217">App Store</a></div>
+<div class="shots"><img class="ko" src="img/contool_ko_1.jpg" alt="건설킷 1" loading="lazy"><img class="en" src="img/contool_en_1.jpg" alt="CONTOOL 1" loading="lazy"><img class="ko" src="img/contool_ko_2.jpg" alt="건설킷 2" loading="lazy"><img class="en" src="img/contool_en_2.jpg" alt="CONTOOL 2" loading="lazy"><img class="ko" src="img/contool_ko_3.jpg" alt="건설킷 3" loading="lazy"><img class="en" src="img/contool_en_3.jpg" alt="CONTOOL 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>일잘러 <span>· WORKDUDE</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>세후 월급이 1초마다 쌓이는 실시간 월급 카운터</li><li>연차·반차 등 휴가 기록, 남은 연차 자동 계산</li><li>야근·특근 근무 기록</li><li>위시리스트와 홈 화면 위젯</li></ul><ul class="en"><li>A live pay counter: take-home pay grows every second</li><li>Leave log with automatic remaining-leave calculation</li><li>Overtime and extra-shift records</li><li>Wish list and Home Screen widgets</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6825238952">App Store</a></div>
+<div class="shots"><img class="ko" src="img/workdude_ko_1.jpg" alt="일잘러 1" loading="lazy"><img class="en" src="img/workdude_en_1.jpg" alt="WORKDUDE 1" loading="lazy"><img class="ko" src="img/workdude_ko_2.jpg" alt="일잘러 2" loading="lazy"><img class="en" src="img/workdude_en_2.jpg" alt="WORKDUDE 2" loading="lazy"><img class="ko" src="img/workdude_ko_3.jpg" alt="일잘러 3" loading="lazy"><img class="en" src="img/workdude_en_3.jpg" alt="WORKDUDE 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>넘김 <span>· Neomgim</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>돈·물건 차용증을 QR로 서명 받기, 상대방은 앱 없이 웹에서 서명</li><li>서명 후에는 수정·삭제할 수 없는 기록</li><li>반납·기한 연장도 양쪽 확인으로 남기기</li><li>차용증 PDF 저장·공유, 분할 상환 기록</li></ul><ul class="en"><li>Get IOUs for money or items signed by QR; the other person signs on the web, no app needed</li><li>Signed records cannot be edited or deleted</li><li>Returns and deadline extensions confirmed by both sides</li><li>Save and share an IOU PDF, track installment repayments</li><li>(Korean-language app)</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6827536373">App Store</a></div>
+<div class="shots"><img class="ko" src="img/neomgim_ko_1.jpg" alt="넘김 1" loading="lazy"><img class="en" src="img/neomgim_en_1.jpg" alt="Neomgim 1" loading="lazy"><img class="ko" src="img/neomgim_ko_2.jpg" alt="넘김 2" loading="lazy"><img class="en" src="img/neomgim_en_2.jpg" alt="Neomgim 2" loading="lazy"><img class="ko" src="img/neomgim_ko_3.jpg" alt="넘김 3" loading="lazy"><img class="en" src="img/neomgim_en_3.jpg" alt="Neomgim 3" loading="lazy"></div>
+</div>
+</article>
+<article class="card">
+<h2>바통 <span>· Baton</span></h2>
+<div class="body">
+<div class="feat"><ul class="ko"><li>긴급·중요·참고로 나눠 인수인계, 읽음·인수 확인</li><li>끝내지 못한 업무는 다음 근무조로 자동 이월</li><li>근무표와 출퇴근 기록</li><li>매장 QR로 직원 참여, PIN 로그인</li></ul><ul class="en"><li>Hand over tasks as urgent, important or note; see who read and took them</li><li>Unfinished tasks roll over to the next shift automatically</li><li>Work schedules and clock-in records</li><li>Staff join with a store QR and sign in with a PIN</li></ul>
+<a class="store" href="https://apps.apple.com/app/id6834144637">App Store</a></div>
+<div class="shots"><img class="ko" src="img/baton_ko_1.jpg" alt="바통 1" loading="lazy"><img class="en" src="img/baton_en_1.jpg" alt="Baton 1" loading="lazy"><img class="ko" src="img/baton_ko_2.jpg" alt="바통 2" loading="lazy"><img class="en" src="img/baton_en_2.jpg" alt="Baton 2" loading="lazy"><img class="ko" src="img/baton_ko_3.jpg" alt="바통 3" loading="lazy"><img class="en" src="img/baton_en_3.jpg" alt="Baton 3" loading="lazy"></div>
+</div>
+</article>
+</section>
+<p style="margin-top:32px"><span class="ko">문의</span><span class="en">Contact</span>: <a href="mailto:woovion911@gmail.com">woovion911@gmail.com</a></p>
 <footer>© 2026 WOOVION Labs</footer>
 </main>
+<div class="zoom" id="zoom"><img alt=""></div>
+<script>
+(function(){
+var d=document.documentElement,s=null;
+try{s=localStorage.getItem("lang")}catch(e){}
+d.lang=s||((navigator.language||"ko").slice(0,2)==="ko"?"ko":"en");
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){d.lang=b.dataset.set;try{localStorage.setItem("lang",d.lang)}catch(e){}}});
+var z=document.getElementById("zoom"),zi=z.querySelector("img");
+document.querySelectorAll(".shots img").forEach(function(i){i.onclick=function(){zi.src=i.src;z.classList.add("on")}});
+z.onclick=function(){z.classList.remove("on")};
+})();
+</script>
 </body>
 </html>
